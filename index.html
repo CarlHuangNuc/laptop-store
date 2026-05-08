@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>笔记本电脑商店</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1 class="logo">笔记本商店</h1>
+            <nav class="nav">
+                <a href="#products">产品</a>
+                <a href="#cart" class="cart-link">
+                    购物车
+                    <span id="cart-count" class="cart-count">0</span>
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="app">
+        <!-- 首页 -->
+        <section id="home-page" class="page active">
+            <div class="banner">
+                <h2>精选笔记本电脑</h2>
+                <p>高性能、轻薄便携、商务娱乐两相宜</p>
+            </div>
+            <div class="container">
+                <h3>热门产品</h3>
+                <div id="featured-products" class="product-grid"></div>
+            </div>
+        </section>
+
+        <!-- 产品列表页 -->
+        <section id="products-page" class="page">
+            <div class="container">
+                <h2>产品列表</h2>
+                <div class="filters">
+                    <select id="category-filter">
+                        <option value="all">全部分类</option>
+                        <option value="ultrabook">轻薄本</option>
+                        <option value="gaming">游戏本</option>
+                        <option value="business">商务本</option>
+                    </select>
+                    <select id="sort-filter">
+                        <option value="default">默认排序</option>
+                        <option value="price-asc">价格从低到高</option>
+                        <option value="price-desc">价格从高到低</option>
+                    </select>
+                </div>
+                <div id="product-list" class="product-grid"></div>
+            </div>
+        </section>
+
+        <!-- 产品详情页 -->
+        <section id="detail-page" class="page">
+            <div class="container">
+                <button onclick="app.goBack()" class="back-btn">返回</button>
+                <div id="product-detail" class="detail-container"></div>
+            </div>
+        </section>
+
+        <!-- 购物车页 -->
+        <section id="cart-page" class="page">
+            <div class="container">
+                <h2>购物车</h2>
+                <div id="cart-items" class="cart-items"></div>
+                <div class="cart-summary">
+                    <p>总计: <span id="cart-total">¥0</span></p>
+                    <button id="checkout-btn" class="btn-primary">去结算</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 结算页 -->
+        <section id="checkout-page" class="page">
+            <div class="container">
+                <h2>结算</h2>
+                <form id="checkout-form" class="checkout-form">
+                    <div class="form-group">
+                        <label>收货人姓名</label>
+                        <input type="text" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>联系电话</label>
+                        <input type="tel" name="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label>收货地址</label>
+                        <textarea name="address" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>支付方式</label>
+                        <select name="payment">
+                            <option value="alipay">支付宝</option>
+                            <option value="wechat">微信支付</option>
+                            <option value="card">银行卡</option>
+                        </select>
+                    </div>
+                    <div class="order-summary">
+                        <p>总计: <span id="checkout-total">¥0</span></p>
+                    </div>
+                    <button type="submit" class="btn-primary">提交订单</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 笔记本商店. All rights reserved.</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
